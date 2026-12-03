@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071522">
+<meta name="description" content="Explore three-phase AC power, star and delta loads, power factor, and a guided virtual lab.">
+<title>Yashwant Sinha - Power Systems Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#071522;--panel:#0e2030;--panel2:#12283a;--line:#294254;--muted:#9bb0be;--ink:#f3f7f9;--cyan:#55dfd1;--amber:#ffbd62;--blue:#79a9ff;--rose:#ff7d8e;--green:#82e2a3;--radius:18px;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#193b51 0,transparent 36%),var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.wrap{max-width:1440px;margin:auto;padding:26px 34px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#4ce1d0,#2c92a9);display:grid;place-items:center;color:#04212a;font:bold 17px var(--mono);box-shadow:0 8px 24px #34b8af30}.brand-name{font:600 15px var(--display);letter-spacing:.02em}.brand-sub{font-size:12px;color:var(--muted)}.top-meta{font:12px var(--mono);color:#95aebb;display:flex;align-items:center;gap:9px}.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #82e2a3}.hero{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:23px}.eyebrow{font:12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px}.hero h1{font:600 clamp(32px,4vw,48px)/1.08 var(--display);letter-spacing:-.045em;margin:0;max-width:800px}.hero p.desc{color:#a7bbc6;max-width:620px;margin:13px 0 0}.hero-right{display:flex;gap:8px;flex-shrink:0}.pill{border:1px solid #355061;border-radius:99px;padding:8px 12px;color:#bad0db;font:12px var(--mono);background:#112535}.tabs{display:flex;gap:5px;padding:5px;border:1px solid var(--line);border-radius:13px;background:#0a1926;width:max-content;margin-bottom:18px}.tab{border:0;border-radius:9px;color:#9db2bf;background:transparent;padding:10px 17px;font-weight:600}.tab[aria-selected=true]{background:#1a3647;color:var(--ink);box-shadow:inset 0 0 0 1px #365567}.tabpane{display:none}.tabpane.active{display:block}.grid{display:grid;grid-template-columns:minmax(310px,370px) minmax(0,1fr);gap:18px;align-items:start}.stack{display:grid;gap:16px}.card{background:linear-gradient(155deg,#112638,#0d1f2e 68%);border:1px solid #223c4e;border-radius:var(--radius);padding:19px;box-shadow:0 18px 44px #020b1250}.card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}.card h2,.card h3{font:600 18px var(--display);margin:0;letter-spacing:-.02em}.card h3{font-size:15px}.kicker{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#91a9b7}.form-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 5px}.form-row label{font-weight:500;color:#d6e0e5}.readout{font:14px var(--mono);color:var(--cyan)}.range{width:100%;height:5px;accent-color:var(--cyan);margin:8px 0 3px}.minmax{display:flex;justify-content:space-between;color:#819aa8;font:11px var(--mono)}.input-row{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:16px;margin:15px 0}.input-row label{font-weight:500}.input-row small{display:block;color:#91a9b7;font-size:12px;margin-top:2px}.input-row input[type=number],.input-row select{width:100%;background:#091824;border:1px solid #345065;color:var(--ink);border-radius:9px;padding:9px 10px;font:14px var(--mono)}.segmented{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:#081824;border:1px solid #294558;border-radius:11px}.segmented button{border:0;border-radius:8px;background:transparent;color:#91a9b7;padding:9px;font-weight:700}.segmented button.active{background:#1a4350;color:#aaf5ea;box-shadow:inset 0 0 0 1px #286b70}.select-wrap{position:relative}.select-wrap:after{content:'⌄';position:absolute;right:11px;top:7px;color:#a7bdc7;pointer-events:none}.select-wrap select{appearance:none;padding-right:27px}.subtle{color:#91a9b7;font-size:12px;margin:10px 0 0}.callout{display:flex;gap:11px;border-left:2px solid var(--amber);padding:9px 12px;margin-top:15px;background:#1a2730;border-radius:0 9px 9px 0;color:#c8d1d5;font-size:13px}.callout b{color:#ffe0aa}.rightcol{display:grid;gap:16px}.instrument-row{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.canvas-card{padding:19px 19px 13px}.canvas-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.canvas-title span{font:11px var(--mono);color:#8fa6b5}.canvas{width:100%;height:auto;display:block}.chart-foot{display:flex;gap:16px;flex-wrap:wrap;color:#b5c7d0;font-size:12px;margin-top:4px}.legend{display:inline-flex;align-items:center;gap:6px}.swatch{width:9px;height:9px;border-radius:50%;display:inline-block}.schematic{min-height:232px}.schematic svg{width:100%;height:185px;display:block}.readings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#0a1b28;border:1px solid #243e50;border-radius:13px;padding:14px}.metric .label{font:11px var(--mono);color:#8fa9b8;text-transform:uppercase;letter-spacing:.07em}.metric .value{font:600 clamp(20px,2vw,26px)/1.2 var(--display);margin:6px 0 2px;letter-spacing:-.04em}.metric .unit{font:11px var(--mono);color:#93aab8}.metric:nth-child(1) .value{color:var(--cyan)}.metric:nth-child(2) .value{color:var(--amber)}.metric:nth-child(3) .value{color:var(--blue)}.metric:nth-child(4) .value{color:var(--green)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.formula-list{display:grid;gap:9px}.formula{padding:10px 12px;background:#0b1b28;border:1px solid #213a4a;border-radius:10px;font:13px var(--mono);color:#c8d8df}.formula strong{color:#72e5d9;font-weight:500}.phase-table{width:100%;border-collapse:collapse;font:13px var(--mono)}.phase-table th{text-align:left;color:#829aa8;font-size:11px;font-weight:400;text-transform:uppercase;padding:0 8px 8px}.phase-table td{border-top:1px solid #243b4a;padding:9px 8px}.phase-tag{font-weight:500}.phase-tag.a{color:var(--cyan)}.phase-tag.b{color:var(--amber)}.phase-tag.c{color:var(--blue)}.small-note{font-size:12px;color:#91a9b7;margin:9px 0 0}.lab-hero{padding:23px;margin-bottom:16px;background:linear-gradient(120deg,#143343,#102332);border:1px solid #2c5362;border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:20px}.lab-hero h2{font:600 24px var(--display);margin:0 0 5px}.lab-hero p{color:#a9c0ca;margin:0;max-width:760px}.lab-actions{display:flex;gap:8px}.btn{border:1px solid #3c596b;border-radius:10px;background:#183448;color:#e8f1f4;padding:10px 14px;font-weight:600}.btn.primary{background:var(--cyan);color:#06242a;border-color:var(--cyan)}.btn:hover{filter:brightness(1.12)}.labgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}.steps{display:grid;gap:12px}.step{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:15px;background:#0d2030;border:1px solid #243d4e;border-radius:13px}.stepno{width:30px;height:30px;border-radius:10px;background:#1d4351;color:var(--cyan);display:grid;place-items:center;font:13px var(--mono)}.step h3{margin:1px 0 5px;font:600 16px var(--display)}.step p{margin:0;color:#adc0ca}.step ul{margin:8px 0 0;padding-left:19px;color:#adc0ca}.step li{padding:2px 0}.step .math{display:block;margin-top:8px;padding:9px 11px;background:#071723;border-radius:8px;color:#96eee4;font:13px var(--mono);overflow:auto}.side-card{position:sticky;top:14px}.objective-list{padding-left:18px;color:#b6c8d0;margin:8px 0}.objective-list li{margin:5px 0}.obs-fields{display:grid;gap:8px;margin-top:12px}.obs-fields label{font-size:12px;color:#a8bdc7}.obs-fields input{width:100%;background:#081824;border:1px solid #2a4455;color:#f1f6f7;border-radius:8px;padding:8px 9px;font:13px var(--mono)}.obs-result{background:#112638;border:1px solid #2b4859;border-radius:11px;padding:12px;margin-top:12px}.obs-result strong{display:block;color:var(--cyan);font:600 13px var(--display);margin-bottom:4px}.obs-result p{margin:0;color:#a9bcc6;font-size:12px}.recordbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.table-scroll{overflow:auto}.log-table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}.log-table th{text-align:left;padding:10px;color:#8fa7b5;background:#0a1925;font:11px var(--mono);text-transform:uppercase}.log-table td{padding:10px;border-top:1px solid #243b4a;color:#d0dce1}.log-table td.num{font-family:var(--mono)}.empty{text-align:center;color:#8fa7b5!important;padding:24px!important}.footer{border-top:1px solid #203746;margin-top:30px;padding-top:15px;color:#77909e;font-size:12px;display:flex;justify-content:space-between;gap:12px}.footer b{color:#acc0ca;font-weight:500}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d4fff7;color:#073037;border-radius:11px;padding:10px 16px;font-weight:600;box-shadow:0 9px 30px #0007;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+.schedule{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.schedule th,.schedule td{padding:8px 9px;border-bottom:1px solid #294354;text-align:left;vertical-align:top}.schedule th{font:11px var(--mono);color:#8fa9b8;text-transform:uppercase}.schedule td:first-child{font:12px var(--mono);color:var(--cyan);white-space:nowrap}.schedule tr:last-child td{border-bottom:0}
+@media(max-width:980px){.grid{grid-template-columns:320px 1fr}.instrument-row{grid-template-columns:1fr}.schematic{min-height:auto}.schematic svg{height:150px}.labgrid{grid-template-columns:minmax(0,1fr) 275px}}
+@media(max-width:760px){.wrap{padding:18px 15px 40px}.hero{align-items:start;display:block}.hero-right{margin-top:15px}.grid,.labgrid{grid-template-columns:1fr}.side-card{position:static}.readings{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}.lab-hero{align-items:start;display:block}.lab-actions{margin-top:14px}.top-meta{display:none}.instrument-row{grid-template-columns:1fr}}
+@media print{body{background:white;color:#111}.wrap{max-width:none;padding:0}.topbar,.hero-right,.tabs,.lab-actions,.recordbar,.footer,.toast,.side-card{display:none!important}#simulator{display:none!important}#lab{display:block!important}.lab-hero,.card,.step{background:white;color:#111;border:1px solid #999;box-shadow:none;break-inside:avoid}.lab-hero p,.step p,.step ul,.objective-list{color:#333}.step .math{color:#111;background:#f3f3f3}.labgrid{display:block}.steps{gap:8px}.step{padding:10px}.wrap:before{content:'Three-Phase Power Lab — Virtual Experiment';display:block;font:700 23px Arial;margin-bottom:18px}.lab-hero h2{color:#111}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Yashwant Sinha - Power Systems Lab home"><span class="logo">3φ</span><span><span class="brand-name">YASHWANT SINHA</span><br><span class="brand-sub">Power Systems Lab</span></span></a>
+    <div class="top-meta"><span class="pulse"></span> MODEL READY <span style="color:#456172">/</span> IDEAL BALANCED SUPPLY</div>
+  </header>
+  <section class="hero">
+    <div><p class="eyebrow">AC systems · virtual bench</p><h1>Yashwant Sinha - Power Systems Lab</h1><p class="desc">See how phase shift, connection type, and load impedance shape current and power. Adjust the virtual bench, then verify your observations in the guided experiment.</p></div>
+    <div class="hero-right"><span class="pill">50 / 60 Hz</span><span class="pill">Star + Delta</span><span class="pill">RMS meters</span></div>
+  </section>
+  <nav class="tabs" role="tablist" aria-label="Lab sections">
+    <button class="tab" id="tab-sim" role="tab" aria-selected="true" aria-controls="simulator">Explore simulator</button>
+    <button class="tab" id="tab-lab" role="tab" aria-selected="false" aria-controls="lab">Guided experiment</button>
+  </nav>
+  <section id="simulator" class="tabpane active" role="tabpanel" aria-labelledby="tab-sim">
+    <div class="grid">
+      <aside class="stack">
+        <section class="card">
+          <div class="card-head"><h2>Supply & load</h2><span class="kicker">Controls</span></div>
+          <div class="form-row"><label for="voltage">Line-to-line voltage</label><output id="voltage-out" class="readout">400 V</output></div>
+          <input class="range" id="voltage" type="range" min="100" max="690" step="10" value="400" aria-label="Line-to-line voltage in volts"><div class="minmax"><span>100 V</span><span>690 V</span></div>
+          <div class="form-row"><label for="frequency">Supply frequency</label><output id="frequency-out" class="readout">50 Hz</output></div>
+          <input class="range" id="frequency" type="range" min="10" max="100" step="1" value="50" aria-label="Frequency in hertz"><div class="minmax"><span>10 Hz</span><span>100 Hz</span></div>
+          <div class="input-row"><div><label for="resistance">Phase resistance, R</label><small>Per load phase</small></div><input id="resistance" type="number" min="1" max="500" step="1" value="18" aria-label="Phase resistance in ohms"></div>
+          <div class="input-row"><div><label for="reactance">Phase reactance, X</label><small>Positive = inductive · negative = capacitive</small></div><input id="reactance" type="number" min="-500" max="500" step="1" value="12" aria-label="Phase reactance in ohms"></div>
+          <div class="form-row"><label>Load connection</label><span class="kicker">Per phase</span></div>
+          <div class="segmented" role="group" aria-label="Load connection"><button id="star" class="active" aria-pressed="true">Star (Y)</button><button id="delta" aria-pressed="false">Delta (Δ)</button></div>
+          <p id="connection-hint" class="subtle">Star: phase voltage is line voltage ÷ √3. Line and phase current are equal.</p>
+          <div class="callout"><span>ⓘ</span><span><b>Model assumption</b><br>Balanced sinusoidal three-phase source and identical series R–X load branches. Values are steady-state RMS quantities.</span></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h3>What to notice</h3><span class="kicker">Quick guide</span></div>
+          <p class="subtle" style="font-size:14px;margin:0">The three phase voltages have equal magnitude and are separated by 120°. Switching Y to Δ changes phase voltage and line current even though the supply line voltage stays fixed.</p>
+          <div class="formula" style="margin-top:12px"><strong>Complex load</strong> &nbsp; Z = R + jX</div>
+          <div class="formula" style="margin-top:7px"><strong>Power balance</strong> &nbsp; S² = P² + Q²</div>
+        </section>
+      </aside>
+      <div class="rightcol">
+        <div class="instrument-row">
+          <section class="card canvas-card">
+            <div class="canvas-title"><h3>Three-phase waveforms</h3><span id="wave-meta">50 Hz · 120° separation</span></div>
+            <canvas id="wave" class="canvas" width="820" height="260" aria-label="Animated three phase voltage waveform graph"></canvas>
+            <div class="chart-foot"><span class="legend"><i class="swatch" style="background:#55dfd1"></i>Phase A</span><span class="legend"><i class="swatch" style="background:#ffbd62"></i>Phase B</span><span class="legend"><i class="swatch" style="background:#79a9ff"></i>Phase C</span><span style="margin-left:auto;color:#8099a7">Instantaneous voltage · normalized</span></div>
+          </section>
+          <section class="card schematic">
+            <div class="canvas-title"><h3>Load connection</h3><span id="schematic-type">STAR · Y</span></div>
+            <svg id="circuit" viewBox="0 0 440 220" role="img" aria-label="Three phase star connected load circuit"></svg>
+            <div class="chart-foot"><span class="legend"><i class="swatch" style="background:#55dfd1"></i>Line conductors</span><span style="color:#8099a7">Ideal source → impedance load</span></div>
+          </section>
+        </div>
+        <section class="card">
+          <div class="card-head"><h2>Live meter panel</h2><span class="kicker">Balanced load · RMS</span></div>
+          <div class="readings">
+            <div class="metric"><div class="label">Line current</div><div id="m-current" class="value">—</div><div class="unit">A RMS</div></div>
+            <div class="metric"><div class="label">Real power, P</div><div id="m-power" class="value">—</div><div class="unit">kW</div></div>
+            <div class="metric"><div class="label">Reactive power, Q</div><div id="m-reactive" class="value">—</div><div class="unit">kvar</div></div>
+            <div class="metric"><div class="label">Power factor</div><div id="m-pf" class="value">—</div><div id="pf-type" class="unit">—</div></div>
+          </div>
+        </section>
+        <div class="detail-grid">
+          <section class="card"><div class="card-head"><h3>Phase readings</h3><span class="kicker">Symmetrical set</span></div><table class="phase-table"><thead><tr><th>Phase</th><th>Voltage (V)</th><th>Current (A)</th><th>Angle (°)</th></tr></thead><tbody id="phase-rows"></tbody></table><p class="small-note" id="line-voltage-note"></p></section>
+          <section class="card"><div class="card-head"><h3>Relationships used</h3><span class="kicker">Balanced system</span></div><div class="formula-list" id="formula-list"></div></section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="lab" class="tabpane" role="tabpanel" aria-labelledby="tab-lab">
+    <div class="lab-hero"><div><p class="eyebrow" style="margin-bottom:5px">Two-hour virtual experiment · 120 minutes</p><h2>Star–delta load comparison</h2><p>Investigate how connection type and load impedance affect current, power factor, and three-phase power. Use the simulator readings as virtual instrument measurements.</p></div><div class="lab-actions"><button id="back-sim" class="btn">Open simulator</button><button id="print-lab" class="btn primary">Print lab sheet</button></div></div>
+    <div class="labgrid">
+      <div class="steps">
+        <section class="card"><div class="card-head"><h2>Experiment brief</h2><span class="kicker">Suggested level · introductory power systems</span></div><p style="margin:0;color:#b6c8d0">A balanced three-phase source supplies identical series R–X load branches. You will collect a reference reading, compare star and delta, then examine the effect of load reactance and frequency. The virtual bench reports RMS values and ideal steady-state quantities.</p><div class="detail-grid" style="margin-top:14px"><div><span class="kicker">Apparatus</span><p class="subtle" style="font-size:14px">Three-phase source model, Y/Δ load, adjustable R–X branches, virtual RMS meters, power meter, and waveform display.</p></div><div><span class="kicker">Safety</span><p class="subtle" style="font-size:14px">Simulation only. For a physical equivalent, use an isolated, instructor-approved low-voltage trainer and follow your institution’s electrical safety procedure.</p></div></div></section>
+        <section class="card"><div class="card-head"><h2>Objectives & preparation</h2><span class="kicker">Before you begin</span></div><ul class="objective-list"><li>Relate line and phase voltages and currents in balanced Y and Δ loads.</li><li>Calculate impedance magnitude, current, power factor, and total P, Q, and S.</li><li>Explain how connection and load reactance change line current and power.</li></ul><div class="formula-list" style="margin-top:13px"><div class="formula">|Z| = √(R² + X²) &nbsp; · &nbsp; cos φ = R / |Z|</div><div class="formula">Y: V<sub>ph</sub> = V<sub>L</sub>/√3, I<sub>L</sub> = I<sub>ph</sub></div><div class="formula">Δ: V<sub>ph</sub> = V<sub>L</sub>, I<sub>L</sub> = √3 I<sub>ph</sub></div><div class="formula">P = √3 V<sub>L</sub>I<sub>L</sub>cos φ &nbsp; · &nbsp; Q = √3 V<sub>L</sub>I<sub>L</sub>sin φ</div></div></section>
+        <section class="card"><div class="card-head"><h2>Two-hour activity plan</h2><span class="kicker">120 minutes total · includes 5-minute break</span></div><div class="table-scroll"><table class="schedule"><thead><tr><th>Elapsed time</th><th>Activity</th><th>Record</th></tr></thead><tbody><tr><td>0–8 min</td><td>Launch, pair roles, review outcomes, and state an initial prediction.</td><td>Names, roles, prediction</td></tr><tr><td>8–18 min</td><td>Explore controls, waveforms, circuit diagrams, phase readings, and meters.</td><td>120° spacing; line versus phase readings</td></tr><tr><td>18–33 min</td><td>Calculate the Y reference case before using the meters.</td><td>|Z|, φ, phase voltage, current, PF, P, Q, S</td></tr><tr><td>33–50 min</td><td>Measure and verify the Y reference condition.</td><td>Y readings and percent differences</td></tr><tr><td>50–68 min</td><td>Predict and measure Δ with source and impedance unchanged.</td><td>Δ readings, current ratio, power comparison</td></tr><tr><td>68–73 min</td><td>Short break and bench reset.</td><td>Save reference observations</td></tr><tr><td>73–88 min</td><td>Compare X = 0 Ω, +12 Ω, and −12 Ω in Y.</td><td>Current, PF type, P, Q</td></tr><tr><td>88–98 min</td><td>Compare 50 Hz and 60 Hz while entered X stays fixed.</td><td>Model limitation</td></tr><tr><td>98–110 min</td><td>Design challenge: meet PF ≥ 0.90 lagging by adjusting X.</td><td>Chosen X and verified readings</td></tr><tr><td>110–117 min</td><td>Analyze results and prepare a concise conclusion.</td><td>Equation-based explanations</td></tr><tr><td>117–120 min</td><td>Complete the exit reflection and save/export observations.</td><td>Key result and remaining question</td></tr></tbody></table></div></section>
+        <section class="card"><div class="card-head"><h2>Procedure</h2><span class="kicker">Record each trial</span></div><div class="steps">
+          <article class="step"><span class="stepno">01</span><div><h3>Set a reference condition</h3><p>Open the simulator and set V<sub>L</sub> = 400 V, f = 50 Hz, R = 18 Ω, X = 12 Ω, and Star (Y). Record the line current, power factor, P, and Q shown by the meter panel. Read the phase voltage and phase current from the phase readings table.</p><span class="math">Show your working: |Z| = √(18² + 12²) Ω; φ = tan⁻¹(12/18)</span></div></article>
+          <article class="step"><span class="stepno">02</span><div><h3>Verify the star connection</h3><p>Calculate V<sub>ph</sub> = V<sub>L</sub>/√3 and I<sub>ph</sub> = V<sub>ph</sub>/|Z|. Compare your result with the virtual meter. Confirm that I<sub>L</sub> = I<sub>ph</sub> and estimate the percent difference.</p><span class="math">% difference = |measured − calculated| ÷ calculated × 100%</span></div></article>
+          <article class="step"><span class="stepno">03</span><div><h3>Change to delta</h3><p>Keep the supply and impedance unchanged. Switch the connection to Δ. Predict the phase and line current before reading the simulator. Explain why line current changes while V<sub>L</sub> and |Z| remain constant.</p><span class="math">For balanced equal impedances, I<sub>L,Δ</sub> / I<sub>L,Y</sub> = 3</span></div></article>
+          <article class="step"><span class="stepno">04</span><div><h3>Compare resistive and reactive loading</h3><p>Return to Y. Set X = 0 Ω and record power factor and real power. Then restore X = 12 Ω. Finally try X = −12 Ω to model capacitive reactance. Note the sign of Q and whether the power factor is lagging or leading.</p></div></article>
+          <article class="step"><span class="stepno">05</span><div><h3>Investigate frequency</h3><p>Keep R fixed and choose a nonzero reactance. Change frequency from 50 Hz to 60 Hz, then return to 50 Hz. This ideal model holds X constant as a direct setting; in a physical inductor, X<sub>L</sub> = 2πfL rises with frequency. Describe this model limitation and what would need to change to represent a fixed inductor.</p></div></article>
+          <article class="step"><span class="stepno">06</span><div><h3>Interpret the waveforms</h3><p>Observe the A, B, and C traces. Confirm the 120° displacement and equal amplitudes. In your own words, explain why the instantaneous sum of the three balanced phase voltages is zero.</p></div></article>
+        </div></section>
+        <section class="card"><div class="card-head"><h2>Analysis & conclusion</h2><span class="kicker">Answer in your lab notes</span></div><ol class="objective-list"><li>For the reference Y case, calculate I<sub>L</sub>, power factor, P, Q, and apparent power S. Compare with the meter panel.</li><li>For the same line voltage and impedance, show analytically why the Δ line current is three times the Y line current.</li><li>Which quantities change when the load becomes purely resistive? Which remain dependent on the supply and connection?</li><li>Describe the difference between leading and lagging power factor and the sign convention used for Q here.</li><li>State two assumptions of the simulator that may not hold in a real three-phase installation.</li></ol><p class="small-note">Expected convention: positive X and positive Q indicate inductive (lagging) load; negative X and negative Q indicate capacitive (leading) load.</p></section>
+        <section class="card"><div class="card-head"><h2>Observation log</h2><span class="kicker">Captured from current simulator settings</span></div><p class="subtle" style="font-size:14px;margin:0">Switch back to the simulator, select a condition, then return here and add its readings to your log. Export the table as CSV for your report.</p><div class="recordbar"><button id="add-trial" class="btn primary">Add current condition</button><button id="export-csv" class="btn">Export CSV</button><button id="clear-trials" class="btn">Clear log</button></div><div class="table-scroll"><table class="log-table"><thead><tr><th>#</th><th>Connection</th><th>V<sub>L</sub> (V)</th><th>f (Hz)</th><th>R (Ω)</th><th>X (Ω)</th><th>I<sub>L</sub> (A)</th><th>PF</th><th>P (kW)</th><th>Q (kvar)</th></tr></thead><tbody id="log-rows"><tr><td class="empty" colspan="10">No trials recorded yet.</td></tr></tbody></table></div></section>
+      </div>
+      <aside class="card side-card"><div class="card-head"><h3>Learning outcomes</h3><span class="kicker">Lab checklist</span></div><ul class="objective-list"><li>Differentiate line vs phase values.</li><li>Use the correct Y / Δ relationships.</li><li>Calculate three-phase real and reactive power.</li><li>Interpret leading and lagging power factor.</li><li>Identify model assumptions.</li></ul><div class="obs-result"><strong>Report format</strong><p>Include a circuit sketch, sample calculations with units, observation table, percent difference, answers to the analysis questions, and a short conclusion.</p></div><div class="obs-fields"><label for="student-name">Student / team</label><input id="student-name" type="text" placeholder="Enter your name"><label for="lab-date">Date</label><input id="lab-date" type="date"></div><p class="small-note">Your log stays in this browser unless you export it.</p></aside>
+    </div>
+  </section>
+  <footer class="footer"><span><b>Three-Phase Power Lab</b> · Ideal balanced-load model for instruction</span><span>Use the equations and state assumptions in your calculations.</span></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const state={connection:'Y',paused:false,phase:0,trials:[]};
+  const colors={a:'#55dfd1',b:'#ffbd62',c:'#79a9ff'};
+  const input={v:$('#voltage'),f:$('#frequency'),r:$('#resistance'),x:$('#reactance')};
+  const number=(el,fallback)=>{const n=Number(el.value);return Number.isFinite(n)?n:fallback};
+  const fmt=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+  const short=(x,d=2)=>Number.isFinite(x)?Number(x.toFixed(d)).toString():'—';
+  function readings(){
+    const VL=Math.max(0,number(input.v,400)),f=Math.max(0,number(input.f,50)),R=Math.max(.01,number(input.r,18)),X=number(input.x,12);
+    const Z=Math.hypot(R,X),phi=Math.atan2(X,R),pf=Math.cos(phi),sin=Math.sin(phi);
+    const Vph=state.connection==='Y'?VL/Math.sqrt(3):VL;
+    const Iph=Vph/Z, IL=state.connection==='Y'?Iph:Math.sqrt(3)*Iph;
+    const P=3*Vph*Iph*pf,Q=3*Vph*Iph*sin,S=Math.sqrt(P*P+Q*Q);
+    return {VL,f,R,X,Z,phi,pf,sin,Vph,Iph,IL,P,Q,S};
+  }
+  function update(){
+    const d=readings();
+    $('#voltage-out').textContent=`${d.VL} V`;$('#frequency-out').textContent=`${d.f} Hz`;$('#wave-meta').textContent=`${d.f} Hz · 120° separation`;
+    $('#m-current').textContent=fmt(d.IL,2);$('#m-power').textContent=fmt(d.P/1000,2);$('#m-reactive').textContent=`${d.Q<-.005?'−':''}${fmt(Math.abs(d.Q)/1000,2)}`;$('#m-pf').textContent=fmt(Math.abs(d.pf),3);
+    $('#pf-type').textContent=Math.abs(d.X)<.005?'unity power factor':(d.X>0?'lagging · inductive':'leading · capacitive');
+    $('#connection-hint').textContent=state.connection==='Y'?'Star: phase voltage is line voltage ÷ √3. Line and phase current are equal.':'Delta: phase voltage equals line voltage. Line current is √3 × phase current.';
+    $('#schematic-type').textContent=state.connection==='Y'?'STAR · Y':'DELTA · Δ';
+    const phaseAngle=d.phi*180/Math.PI;
+    $('#phase-rows').innerHTML=[['a','A',0],['b','B',-120],['c','C',120]].map(([klass,name,angle])=>`<tr><td class="phase-tag ${klass}">Phase ${name}</td><td>${fmt(d.Vph,2)}</td><td>${fmt(d.Iph,2)}</td><td>${fmt(angle-phaseAngle,1)}</td></tr>`).join('');
+    $('#line-voltage-note').textContent=`Vᴸ = ${fmt(d.VL,1)} V RMS · |Z| = ${fmt(d.Z,2)} Ω · φ = ${fmt(phaseAngle,2)}° · S = ${fmt(d.S/1000,2)} kVA`;
+    const rel=state.connection==='Y'?[
+      `<strong>Voltage</strong> &nbsp; V<sub>ph</sub> = V<sub>L</sub>/√3 = ${fmt(d.Vph,2)} V`,
+      `<strong>Current</strong> &nbsp; I<sub>L</sub> = I<sub>ph</sub> = ${fmt(d.IL,2)} A`,
+      `<strong>Impedance</strong> &nbsp; |Z| = √(R² + X²) = ${fmt(d.Z,2)} Ω`,
+      `<strong>Power</strong> &nbsp; P = 3V<sub>ph</sub>I<sub>ph</sub>cosφ = ${fmt(d.P/1000,2)} kW`
+    ]:[
+      `<strong>Voltage</strong> &nbsp; V<sub>ph</sub> = V<sub>L</sub> = ${fmt(d.Vph,2)} V`,
+      `<strong>Current</strong> &nbsp; I<sub>L</sub> = √3 I<sub>ph</sub> = ${fmt(d.IL,2)} A`,
+      `<strong>Impedance</strong> &nbsp; |Z| = √(R² + X²) = ${fmt(d.Z,2)} Ω`,
+      `<strong>Power</strong> &nbsp; P = √3V<sub>L</sub>I<sub>L</sub>cosφ = ${fmt(d.P/1000,2)} kW`
+    ];
+    $('#formula-list').innerHTML=rel.map(s=>`<div class="formula">${s}</div>`).join('');
+    drawCircuit(d);renderLog();
+  }
+  function drawCircuit(d){
+    const svg=$('#circuit');
+    const wire=(x1,y1,x2,y2,color)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2.5"/>`;
+    const resistor=(x,y,label,color)=>`<rect x="${x-24}" y="${y-14}" width="48" height="28" rx="6" fill="#0a1d2b" stroke="${color}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#e8f3f5" font-family="DM Mono,monospace" font-size="11">Z${label}</text>`;
+    const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`;
+    if(state.connection==='Y'){
+      let ys=[57,110,163];let lines=ys.map((y,i)=>wire(62,y,175,y,colors[['a','b','c'][i]])+resistor(203,y,['A','B','C'][i],colors[['a','b','c'][i]])+wire(227,y,314,y,colors[['a','b','c'][i]])+dot(314,y,colors[['a','b','c'][i]])).join('');
+      let common=wire(314,57,314,163,'#9bb0be');
+      svg.innerHTML=`<text x="18" y="42" fill="#8ea8b5" font-size="11" font-family="DM Mono,monospace">SOURCE</text><text x="178" y="28" fill="#8ea8b5" font-size="11" font-family="DM Mono,monospace">LOAD</text><text x="326" y="115" fill="#b0c3cc" font-size="11" font-family="DM Mono,monospace">N</text>${ys.map((y,i)=>`<text x="14" y="${y+4}" fill="${colors[['a','b','c'][i]]}" font-size="12" font-family="DM Mono,monospace">${['A','B','C'][i]}</text>`).join('')}${lines}${common}<circle cx="62" cy="57" r="13" fill="#0a1c29" stroke="#526d7b"/><circle cx="62" cy="110" r="13" fill="#0a1c29" stroke="#526d7b"/><circle cx="62" cy="163" r="13" fill="#0a1c29" stroke="#526d7b"/><text x="62" y="61" text-anchor="middle" fill="#b4c7d0" font-size="11">~</text><text x="62" y="114" text-anchor="middle" fill="#b4c7d0" font-size="11">~</text><text x="62" y="167" text-anchor="middle" fill="#b4c7d0" font-size="11">~</text><text x="315" y="196" text-anchor="middle" fill="#8da5b3" font-size="10" font-family="DM Mono,monospace">STAR POINT</text>`;
+    }else{
+      const pts=[[125,52],[290,110],[125,168]];
+      let branches=[[pts[0],pts[1],'A',colors.a],[pts[1],pts[2],'B',colors.b],[pts[2],pts[0],'C',colors.c]];
+      let seg=branches.map(([a,b,l,c])=>{let mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;let dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;let p1=[mx-ux*31,my-uy*31],p2=[mx+ux*31,my+uy*31];return wire(a[0],a[1],p1[0],p1[1],c)+resistor(p1[0]+(p2[0]-p1[0])/2,p1[1]+(p2[1]-p1[1])/2,l,c)+wire(p2[0],p2[1],b[0],b[1],c)}).join('');
+      svg.innerHTML=`<text x="34" y="34" fill="#8ea8b5" font-size="11" font-family="DM Mono,monospace">SOURCE</text>${seg}${pts.map((p,i)=>dot(p[0],p[1],colors[['a','b','c'][i]])).join('')}${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="#0a1c29" stroke="#526d7b"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" fill="#b4c7d0" font-size="11">${['A','B','C'][i]}</text>`).join('')}<text x="208" y="205" text-anchor="middle" fill="#8da5b3" font-size="10" font-family="DM Mono,monospace">CLOSED Δ BRANCHES</text>`;
+    }
+  }
+  const canvas=$('#wave'),ctx=canvas.getContext('2d');
+  function drawWave(){
+    const w=canvas.clientWidth,h=260,d=readings(),ratio=window.devicePixelRatio||1;
+    if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+    const left=44,right=12,top=16,bottom=27,cw=w-left-right,ch=h-top-bottom,mid=top+ch/2,amp=ch*.38;
+    ctx.strokeStyle='#274052';ctx.lineWidth=1;
+    for(let i=0;i<=4;i++){let x=left+cw*i/4;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+ch);ctx.stroke();ctx.fillStyle='#7d95a3';ctx.font='10px DM Mono';ctx.textAlign='center';ctx.fillText(`${i/4}T`,x,h-8)}
+    for(let i=-1;i<=1;i++){let y=mid-i*amp;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();if(i) {ctx.fillStyle='#7d95a3';ctx.textAlign='right';ctx.fillText(i>0?'+V':'−V',left-8,y+4)}}
+    const phases=[0,-2*Math.PI/3,2*Math.PI/3],cols=[colors.a,colors.b,colors.c];
+    phases.forEach((p,k)=>{ctx.beginPath();for(let i=0;i<=cw;i++){const x=left+i,y=mid-amp*Math.sin(2*Math.PI*(i/cw)+p+state.phase);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle=cols[k];ctx.lineWidth=2.5;ctx.stroke()});
+    if(!state.paused)state.phase+=.025;
+    requestAnimationFrame(drawWave);
+  }
+  function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+  function setTab(which){const lab=which==='lab';$('#simulator').classList.toggle('active',!lab);$('#lab').classList.toggle('active',lab);$('#tab-sim').setAttribute('aria-selected',String(!lab));$('#tab-lab').setAttribute('aria-selected',String(lab));if(lab)renderLog()}
+  $('#tab-sim').addEventListener('click',()=>setTab('sim'));$('#tab-lab').addEventListener('click',()=>setTab('lab'));$('#back-sim').addEventListener('click',()=>setTab('sim'));$('#print-lab').addEventListener('click',()=>window.print());
+  [input.v,input.f,input.r,input.x].forEach(el=>el.addEventListener('input',update));
+  $('#star').addEventListener('click',()=>setConnection('Y'));$('#delta').addEventListener('click',()=>setConnection('D'));
+  function setConnection(c){state.connection=c==='D'?'D':'Y';$('#star').classList.toggle('active',state.connection==='Y');$('#delta').classList.toggle('active',state.connection==='D');$('#star').setAttribute('aria-pressed',String(state.connection==='Y'));$('#delta').setAttribute('aria-pressed',String(state.connection==='D'));update()}
+  function renderLog(){const body=$('#log-rows');if(!state.trials.length){body.innerHTML='<tr><td class="empty" colspan="10">No trials recorded yet.</td></tr>';return}body.innerHTML=state.trials.map((t,i)=>`<tr><td class="num">${i+1}</td><td>${t.connection==='Y'?'Star (Y)':'Delta (Δ)'}</td><td class="num">${fmt(t.VL,0)}</td><td class="num">${fmt(t.f,0)}</td><td class="num">${fmt(t.R,1)}</td><td class="num">${fmt(t.X,1)}</td><td class="num">${fmt(t.IL,3)}</td><td class="num">${fmt(Math.abs(t.pf),3)}</td><td class="num">${fmt(t.P/1000,3)}</td><td class="num">${fmt(t.Q/1000,3)}</td></tr>`).join('')}
+  $('#add-trial').addEventListener('click',()=>{state.trials.push({...readings(),connection:state.connection});renderLog();toast('Trial added to observation log.')});
+  $('#clear-trials').addEventListener('click',()=>{state.trials=[];renderLog();toast('Observation log cleared.')});
+  $('#export-csv').addEventListener('click',()=>{if(!state.trials.length){toast('Add a trial before exporting.');return}const header=['Trial','Connection','V_L_V','Frequency_Hz','R_Ohm','X_Ohm','Z_Ohm','V_phase_V','I_phase_A','I_line_A','Power_factor','P_W','Q_var','S_VA'];const rows=state.trials.map((t,i)=>[i+1,t.connection==='Y'?'Star (Y)':'Delta',t.VL,t.f,t.R,t.X,t.Z,t.Vph,t.Iph,t.IL,Math.abs(t.pf),t.P,t.Q,t.S]);const csv=[header,...rows].map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='three-phase-power-lab-observations.csv';a.click();URL.revokeObjectURL(a.href);toast('CSV observation log downloaded.')});
+  $('#student-name').value=localStorage.getItem('labStudent')||'';$('#student-name').addEventListener('input',e=>localStorage.setItem('labStudent',e.target.value));$('#lab-date').value=new Date().toISOString().slice(0,10);
+  update();renderLog();drawWave();
+})();
+</script>
+</body>
+</html>
